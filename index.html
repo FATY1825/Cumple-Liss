@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños Liss 🌵</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            background-color: #f2f9f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Verdana', sans-serif;
+            color: #2d5a27;
+        }
+
+        .card {
+            background: white;
+            width: 90%;
+            max-width: 450px;
+            padding: 25px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border: 3px solid #a3d9a5;
+        }
+
+        /* El Cactus y su baile */
+        .cactus {
+            font-size: 80px;
+            display: inline-block;
+            margin: 15px 0;
+        }
+
+        .bailar {
+            animation: bounce 0.6s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0) rotate(-10deg); }
+            to { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        /* Lista de cuidados */
+        .cuidados {
+            text-align: left;
+            background: #f9fff9;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 20px 0;
+            font-size: 0.9em;
+            border-left: 5px solid #72b06d;
+        }
+
+        ul { list-style: none; padding: 0; }
+        li { margin-bottom: 8px; }
+
+        /* Foto oculta */
+        #foto-nuestra {
+            display: none;
+            width: 100%;
+            max-width: 300px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border: 5px solid #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        button {
+            background-color: #72b06d;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover { background-color: #5a8f56; transform: scale(1.05); }
+
+        .oculto { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>¡Feliz Cumple Liss! 🌵</h1>
+        
+        <div id="cactus-icon" class="cactus">🌵</div>
+
+        <div class="cuidados" id="manual">
+            <h3>📖 Manual de Cuidados:</h3>
+            <ul>
+                <li>☀️ <b>Luz:</b> Brilla por sí sola, aunque no hablemos 24/7.</li>
+                <li>💧 <b>Agua:</b> Un mensaje cada tanto la mantiene radiante.</li>
+                <li>🌵 <b>Resistencia:</b> Aunque no hablemos diario, nuestra amistad es a prueba de todo.</li>
+            </ul>
+        </div>
+
+        <button id="btn-regar" onclick="celebrar()">Regar la Amistad</button>
+
+        <div id="sorpresa" class="oculto">
+            <h2 style="color: #de6eaf;">✨ ¡Floreció! ✨</h2>
+            <p>Que sigas brillando como siempre, hermosa y feliz, Te amito.</p>
+            <img src="1.JPG" id="foto-nuestra" alt="Nuestra Foto">
+        </div>
+    </div>
+
+    <script>
+        function celebrar() {
+            // 1. Iniciar confeti
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#72b06d', '#ffce54', '#f45b69']
+            });
+
+            // 2. Hacer que el cactus baile
+            document.getElementById('cactus-icon').classList.add('bailar');
+
+            // 3. Mostrar foto y mensaje
+            document.getElementById('sorpresa').style.display = 'block';
+            document.getElementById('foto-nuestra').style.display = 'inline-block';
+            
+            // 4. Ocultar el botón y el manual (opcional, para dar foco a la foto)
+            document.getElementById('btn-regar').style.display = 'none';
+            document.getElementById('manual').style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
